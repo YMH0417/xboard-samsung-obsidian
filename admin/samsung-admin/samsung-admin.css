@@ -1,0 +1,358 @@
+@font-face {
+  font-family: "SamsungSharpSans";
+  src: url("./fonts/SamsungSharpSans-400.woff") format("woff");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "SamsungSharpSans";
+  src: url("./fonts/SamsungSharpSans-500.woff") format("woff");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "SamsungSharpSans";
+  src: url("./fonts/SamsungSharpSans-700.woff") format("woff");
+  font-weight: 600 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "SamsungOne";
+  src: url("./fonts/SamsungOne-400.woff") format("woff");
+  font-weight: 400 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "SamsungOne";
+  src: url("./fonts/SamsungOne-700.woff") format("woff");
+  font-weight: 600 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* Samsung Obsidian Flagship Tokens for Xboard React + Shadcn Admin
+ * Pure variable-driven dark skin: keeps all Shadcn surfaces solid/opaque so
+ * modals, popovers, sticky columns, switches, and tables never overlap or bleed through.
+ */
+:root,
+.dark,
+.light {
+  color-scheme: dark;
+  --background: 0 0% 0%;
+  --foreground: 240 12% 96%;
+  --card: 240 8% 8.5%;
+  --card-foreground: 240 12% 96%;
+  --popover: 240 8% 10%;
+  --popover-foreground: 240 12% 96%;
+  --primary: 240 12% 96%;
+  --primary-foreground: 240 5% 10%;
+  --secondary: 240 6% 14%;
+  --secondary-foreground: 240 12% 96%;
+  --muted: 240 6% 13%;
+  --muted-foreground: 240 4% 64%;
+  --accent: 240 6% 18%;
+  --accent-foreground: 240 12% 96%;
+  --destructive: 3 100% 59%;
+  --destructive-foreground: 0 0% 100%;
+  --border: 240 5% 17%;
+  --input: 240 5% 20%;
+  --ring: 209 100% 58%;
+  --radius: 0.625rem;
+}
+
+html, body {
+  background-color: #000000 !important;
+  color: #f5f5f7 !important;
+  font-family: "SamsungOne", -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif !important;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  background-image:
+    radial-gradient(1100px 520px at 50% -180px, rgba(41, 151, 255, 0.08), transparent 62%),
+    radial-gradient(700px 440px at 100% 0%, rgba(255, 255, 255, 0.025), transparent 55%) !important;
+  background-attachment: fixed;
+}
+
+h1, h2, h3, h4,
+[class*="card-title"],
+[class*="CardTitle"] {
+  font-family: "SamsungSharpSans", "SamsungOne", -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif !important;
+  letter-spacing: 0.022em;
+}
+
+/* Sign-in outer full-screen wrapper uses bg-primary-foreground: keep only that wrapper transparent so body glow shows */
+.bg-primary-foreground.min-h-svh,
+.bg-primary-foreground.min-h-screen {
+  background-color: transparent !important;
+}
+
+/* Keep explicit light utility classes dark on custom pages */
+.bg-white {
+  background-color: #141418 !important;
+  color: #f5f5f7 !important;
+}
+.bg-slate-50,
+.bg-gray-50,
+.bg-zinc-50 {
+  background-color: #121216 !important;
+  color: #f5f5f7 !important;
+}
+
+/* Cards: solid obsidian surface, zero backdrop-filter stacking bugs, zero overlapping shadows on table cells */
+div.rounded-xl.border.bg-card,
+section.rounded-xl.border.bg-card {
+  background-color: #141418 !important;
+  border-color: rgba(255, 255, 255, 0.09) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+
+/* Sign-in card breathing room */
+.bg-primary-foreground.min-h-svh .rounded-xl.border.bg-card {
+  border-radius: 22px !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 24px 64px rgba(0, 0, 0, 0.65);
+}
+.bg-primary-foreground.min-h-svh .bg-card > .flex.flex-col.space-y-2 + .grid {
+  margin-top: 18px;
+}
+
+/* Table cells & sticky pinned columns: strictly solid & flat so rows stay bright and pinned columns never bleed through */
+table {
+  font-variant-numeric: tabular-nums;
+}
+thead th.bg-card,
+thead th {
+  background-color: #111115 !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+}
+tbody td.bg-card {
+  background-color: #141418 !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+}
+tbody tr:hover td.bg-card {
+  background-color: #1b1b21 !important;
+}
+tbody tr.animate-fade-in {
+  animation: none !important;
+  opacity: 1 !important;
+}
+
+/* Dialogs, Sheets, Alerts, Popovers, Dropdown Menus: 100% solid elevated obsidian so content behind never bleeds through */
+[role="dialog"],
+[role="alertdialog"] {
+  background-color: #141418 !important;
+  border-color: rgba(255, 255, 255, 0.14) !important;
+  box-shadow: 0 24px 72px rgba(0, 0, 0, 0.85) !important;
+}
+[role="menu"],
+[role="listbox"],
+[data-radix-menu-content],
+[data-radix-select-content],
+[data-radix-popover-content-wrapper] > *,
+[data-radix-popper-content-wrapper] > [role] {
+  background-color: #18181e !important;
+  border-color: rgba(255, 255, 255, 0.14) !important;
+}
+
+/* Apple/Samsung crisp Toggle Switches (solid visible white thumb in both on/off states) */
+[role="switch"] {
+  border-color: rgba(255, 255, 255, 0.1) !important;
+}
+[role="switch"][data-state="unchecked"] {
+  background-color: rgba(255, 255, 255, 0.22) !important;
+}
+[role="switch"][data-state="checked"] {
+  background-color: #0a84ff !important;
+  border-color: #0a84ff !important;
+}
+[role="switch"] > span {
+  background-color: #ffffff !important;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.45) !important;
+}
+
+/* Crisp pill submit buttons (login, modal save) without distorting icon/table/switch controls */
+button[type="submit"] {
+  border-radius: 999px !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.015em;
+}
+
+/* Form inputs & textareas (keep Shadcn .border-input bordered; keep TagInput/Command borderless inner inputs transparent) */
+input:not([type="checkbox"]):not([type="radio"]):not([cmdk-input]).border-input,
+input:not([type="checkbox"]):not([type="radio"]):not([cmdk-input]):not(.bg-transparent),
+textarea:not(.section-container),
+select {
+  background-color: rgba(255, 255, 255, 0.05) !important;
+  border-color: rgba(255, 255, 255, 0.14) !important;
+  color: #f5f5f7 !important;
+}
+input:not([type="checkbox"]):not([type="radio"]):not([cmdk-input]).border-input:focus,
+input:not([type="checkbox"]):not([type="radio"]):not([cmdk-input]):not(.bg-transparent):focus,
+textarea:not(.section-container):focus,
+select:focus {
+  border-color: #2997ff !important;
+  box-shadow: 0 0 0 3px rgba(41, 151, 255, 0.22) !important;
+}
+input.bg-transparent:not(.border-input) {
+  background-color: transparent !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+  color: #f5f5f7 !important;
+}
+
+/* Dark Obsidian skin for react-markdown-editor-lite (Notice / Knowledge / Plan Markdown editors) */
+.rc-md-editor {
+  background-color: #101014 !important;
+  border-color: rgba(255, 255, 255, 0.12) !important;
+  color: #f5f5f7 !important;
+}
+.rc-md-editor .rc-md-navigation {
+  background-color: #18181f !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1) !important;
+}
+.rc-md-editor .rc-md-navigation .button-wrap .button {
+  color: #a1a1aa !important;
+}
+.rc-md-editor .rc-md-navigation .button-wrap .button:hover {
+  color: #ffffff !important;
+}
+.rc-md-editor .editor-container > .section {
+  border-right-color: rgba(255, 255, 255, 0.1) !important;
+}
+.rc-md-editor .editor-container .sec-md .input {
+  background-color: #101014 !important;
+  color: #f5f5f7 !important;
+  caret-color: #2997ff !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+.rc-md-editor .editor-container .sec-html,
+.rc-md-editor .custom-html-style {
+  background-color: #121217 !important;
+  color: #e5e5ea !important;
+}
+.rc-md-editor .custom-html-style h1,
+.rc-md-editor .custom-html-style h2,
+.rc-md-editor .custom-html-style h3,
+.rc-md-editor .custom-html-style h4 {
+  color: #ffffff !important;
+}
+.rc-md-editor .custom-html-style a {
+  color: #2997ff !important;
+}
+.rc-md-editor .custom-html-style code,
+.rc-md-editor .custom-html-style pre {
+  background-color: rgba(255, 255, 255, 0.07) !important;
+  color: #f5f5f7 !important;
+}
+.rc-md-editor .drop-wrap {
+  background-color: #1c1c23 !important;
+  border-color: rgba(255, 255, 255, 0.14) !important;
+  color: #f5f5f7 !important;
+}
+.rc-md-editor .drop-wrap .list-item:hover {
+  background-color: rgba(255, 255, 255, 0.08) !important;
+}
+
+/* Fix SamsungOne wider character advance in Topbar Command Search button (prevent text colliding with ⌘K) */
+@media (min-width: 1280px) {
+  button:has(> kbd) {
+    width: auto !important;
+    min-width: 278px !important;
+    padding-right: 48px !important;
+  }
+}
+
+/* Fix SamsungOne wider text in System Settings left sub-navigation (prevent "Invitation & Commission Settings" clipping & remove grey underside) */
+@media (min-width: 1024px) {
+  aside.lg\:w-1\/5 {
+    width: 258px !important;
+    flex-shrink: 0 !important;
+    background-color: transparent !important;
+  }
+}
+
+/* Prevent "Select Protocol Type" combobox truncation inside New Node modal without shrinking w-full selects */
+[role="dialog"] button[role="combobox"][class*="w-[150px]"] {
+  width: auto !important;
+  min-width: 184px !important;
+}
+
+/* Harmonize hardcoded light-mode pastel badges on Plans & Orders into dark Obsidian pills */
+.bg-slate-100,
+.bg-slate-100\/80,
+.bg-gray-100,
+.bg-zinc-100 {
+  background-color: rgba(255, 255, 255, 0.085) !important;
+  color: #e5e5ea !important;
+  border-color: rgba(255, 255, 255, 0.1) !important;
+}
+.bg-green-50,
+.bg-green-100,
+.bg-emerald-50,
+.bg-emerald-100 {
+  background-color: rgba(48, 209, 88, 0.14) !important;
+  color: #30d158 !important;
+  border-color: rgba(48, 209, 88, 0.28) !important;
+}
+.bg-green-50 .text-green-700,
+.bg-green-100 .text-green-700,
+.bg-emerald-50 .text-emerald-700,
+.text-green-700 {
+  color: #30d158 !important;
+}
+.bg-blue-50,
+.bg-blue-100 {
+  background-color: rgba(41, 151, 255, 0.14) !important;
+  color: #5ac8fa !important;
+}
+.bg-amber-50,
+.bg-amber-100,
+.bg-yellow-50,
+.bg-yellow-100 {
+  background-color: rgba(255, 159, 10, 0.15) !important;
+  color: #ff9f0a !important;
+}
+.bg-red-50,
+.bg-red-100 {
+  background-color: rgba(255, 69, 58, 0.15) !important;
+  color: #ff6961 !important;
+}
+
+/* Keep browser autofill dark instead of light blue on Login screen */
+input:-webkit-autofill,
+input:-webkit-autofill:hover,
+input:-webkit-autofill:focus {
+  -webkit-text-fill-color: #f5f5f7 !important;
+  -webkit-box-shadow: 0 0 0 1000px #1c1c22 inset !important;
+  transition: background-color 5000s ease-in-out 0s;
+}
+
+/* Sign-in primary submit button pill */
+.bg-primary-foreground.min-h-svh form button.bg-primary {
+  border-radius: 999px !important;
+  font-weight: 600 !important;
+}
+
+/* Sleek dark scrollbars without Windows up/down arrows */
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-button { display: none; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 999px;
+  border: 2px solid transparent;
+  background-clip: content-box;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.36);
+  border: 2px solid transparent;
+  background-clip: content-box;
+}

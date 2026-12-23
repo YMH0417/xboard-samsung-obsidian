@@ -1,0 +1,11 @@
+{
+    "name": "Invite Delete & Session Control",
+    "code": "invite_delete",
+    "version": "1.1.0",
+    "type": "feature",
+    "description": "Adds unused invite code deletion (POST /api/v1/user/invite/delete) and server-verified Sanctum session management (GET /api/v1/user/session/active, POST /api/v1/user/session/revoke-others).",
+    "author": "YMH0417",
+    "require": {
+        "xboard": ">=1.0.0"
+    }
+}

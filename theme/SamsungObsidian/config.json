@@ -1,0 +1,21 @@
+{
+  "name": "SamsungObsidian",
+  "version": "1.0.0",
+  "description": "Samsung Obsidian flagship dark theme with self-hosted SamsungSharpSans & SamsungOne typography and bilingual EN/ZH switcher.",
+  "configs": [
+    {
+      "label": "Hero Tagline",
+      "placeholder": "High-speed private network",
+      "field_name": "hero_tagline",
+      "field_type": "input",
+      "default_value": ""
+    },
+    {
+      "label": "Custom Footer HTML",
+      "placeholder": "Optional custom HTML injected at bottom of body",
+      "field_name": "custom_html",
+      "field_type": "textarea",
+      "default_value": ""
+    }
+  ]
+}
